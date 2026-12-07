@@ -69,7 +69,7 @@ jobs:
           )
 
           resp = requests.post(
-              "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+              "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
               params={"key": os.environ["GEMINI_API_KEY"]},
               json={
                   "contents": [{"parts": [{"text": f"{system_prompt}\n\nScript :\n{script}"}]}],
@@ -147,7 +147,7 @@ jobs:
                   'un JSON de cette forme : {"search_term": "..."}'
               )
               resp = requests.post(
-                  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+                  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
                   params={"key": gemini_key},
                   json={
                       "contents": [{"parts": [{"text": prompt}]}],
@@ -376,7 +376,7 @@ jobs:
           curl -s -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendVideo" \
             -F chat_id="${{ github.event.client_payload.chat_id }}" \
             -F video=@short_final.mp4 \
-            -F caption="🎉 Ton Short est prêt (v2 - IA scénariste) !"
+            -F caption="🎉 Ton Short est prêt (v3 - IA scénariste) !"
 
       # Si cette étape échoue, la vidéo a déjà été envoyée : on ne fait pas échouer tout le job
       - name: Générer titre, description et hashtags (Gemini)
@@ -407,7 +407,7 @@ jobs:
           )
 
           resp = requests.post(
-              "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+              "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
               headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
               json={
                   "contents": [{"parts": [{"text": prompt}]}],
